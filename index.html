@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elbata Elsha2ya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #181818;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 16px 20px 4px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #181818;
+            letter-spacing: 0.5px;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px 24px;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 540px;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .duck-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .duck-svg {
+            width: 390px;
+            height: 390px;
+            max-width: 88vw;
+            max-height: 56vh;
+            display: block;
+        }
+
+        .sunglasses {
+            animation: dropGlasses 1.3s ease-out forwards;
+        }
+
+        @keyframes dropGlasses {
+            0% {
+                transform: translateY(-28px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bubble-continue {
+            font-size: 2.35rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 16px 66px;
+            border-radius: 999px;
+            cursor: pointer;
+            color: #2f3b8c;
+            background:
+                radial-gradient(circle at 25% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.1) 38%),
+                linear-gradient(135deg, rgba(125, 211, 252, 0.58), rgba(196, 181, 253, 0.58), rgba(249, 168, 212, 0.52));
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 10px 26px rgba(99, 102, 241, 0.18),
+                inset 0 2px 6px rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .bubble-continue:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow:
+                0 14px 32px rgba(99, 102, 241, 0.26),
+                inset 0 2px 8px rgba(255, 255, 255, 0.95);
+        }
+
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .project-btn {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 18px;
+            color: #1f2937;
+            background: linear-gradient(135deg, rgba(125, 211, 252, 0.28), rgba(196, 181, 253, 0.28));
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .project-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(125, 211, 252, 0.45), rgba(249, 168, 212, 0.35));
+        }
+
+        .back-btn {
+            margin-top: 18px;
+            padding: 10px 28px;
+            font-size: 1rem;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Elbata Elsha2ya</h1>
+    </header>
+
+    <main>
+        <div id="intro-section" class="screen active">
+            <div class="duck-container">
+                <svg class="duck-svg" viewBox="48 34 104 152" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="darkLens" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2c2f36"/>
+                            <stop offset="55%" stop-color="#111317"/>
+                            <stop offset="100%" stop-color="#050608"/>
+                        </linearGradient>
+                    </defs>
+
+                    <ellipse cx="100" cy="146" rx="46" ry="36" fill="#FFD93D" stroke="#222" stroke-width="4"/>
+                    <path d="M 66 142 Q 86 128 104 146 Q 86 162 66 142 Z" fill="#F4C430" stroke="#222" stroke-width="3"/>
+                    <circle cx="100" cy="84" r="36" fill="#FFD93D" stroke="#222" stroke-width="4"/>
+                    <path d="M 95 49 Q 100 31 108 49" fill="#FFD93D" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="86" cy="79" r="4.8" fill="#222"/>
+                    <circle cx="114" cy="79" r="4.8" fill="#222"/>
+                    <circle cx="87.5" cy="77.5" r="1.6" fill="#fff"/>
+                    <circle cx="115.5" cy="77.5" r="1.6" fill="#fff"/>
+                    <ellipse cx="100" cy="96" rx="15" ry="8.5" fill="#FF8C00" stroke="#222" stroke-width="3"/>
+                    <path d="M 89 96 Q 100 101 111 96" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+
+                    <g class="sunglasses">
+                        <line x1="56" y1="76" x2="66" y2="78" stroke="#0d0f12" stroke-width="3.6" stroke-linecap="round"/>
+                        <line x1="134" y1="78" x2="144" y2="76" stroke="#0d0f12" stroke-width="3.6" stroke-linecap="round"/>
+                        <line x1="95" y1="77" x2="105" y2="77" stroke="#0d0f12" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="65" y="66" width="30" height="23" rx="6" fill="url(#darkLens)" stroke="#0d0f12" stroke-width="3.2"/>
+                        <rect x="105" y="66" width="30" height="23" rx="6" fill="url(#darkLens)" stroke="#0d0f12" stroke-width="3.2"/>
+                        <line x1="71" y1="71" x2="79" y2="83" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+                        <line x1="111" y1="71" x2="119" y2="83" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+                    </g>
+                </svg>
+            </div>
+
+            <button id="continue-btn" class="bubble-continue" type="button">continue</button>
+        </div>
+
+        <div id="projects-section" class="screen">
+            <div class="projects-grid">
+                <a href="project1.html" class="project-btn">project 1</a>
+                <a href="project2.html" class="project-btn">project 2</a>
+                <a href="project3.html" class="project-btn">project 3</a>
+                <a href="project4.html" class="project-btn">project 4</a>
+            </div>
+            <button id="back-btn" class="back-btn" type="button">back</button>
+        </div>
+    </main>
+
+    <script>
+        const continueBtn = document.getElementById('continue-btn');
+        const backBtn = document.getElementById('back-btn');
+        const introSection = document.getElementById('intro-section');
+        const projectsSection = document.getElementById('projects-section');
+
+        continueBtn.addEventListener('click', () => {
+            introSection.classList.remove('active');
+            projectsSection.classList.add('active');
+        });
+
+        backBtn.addEventListener('click', () => {
+            projectsSection.classList.remove('active');
+            introSection.classList.add('active');
+        });
+    </script>
+
+</body>
+</html>
